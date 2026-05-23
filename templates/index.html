@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Hunter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Deepfake Hunter: Image Detection </h1>
+        <p>Upload an image to analyze for potential deepfake detection.</p>
+        
+        <form action="/upload" method="post" enctype="multipart/form-data" id="upload-form">
+            <input type="file" name="file" accept=".jpg,.jpeg,.png" required>
+            <button type="submit">Analyze Image</button>
+        </form>
+        
+        {% if original %}
+        <div class="results">
+            <h2>Analysis Results</h2>
+            <div class="images">
+                <div class="image-container">
+                    <h3>Original Image</h3>
+                    <img src="{{ original }}" alt="Original Image">
+                </div>
+                <div class="image-container">
+                    <h3>Magnitude Spectrum (Frequency Domain)</h3>
+                    <img src="{{ spectrum }}" alt="Magnitude Spectrum">
+                </div>
+            </div>
+            <p class="result-text">{{ result_text }}</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

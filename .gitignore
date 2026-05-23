@@ -1,0 +1,26 @@
+# Ignore python virtual environments
+venv/
+ENV/
+.venv/
+
+# Ignore compiled python code cache folders
+__pycache__/
+*.pyc
+
+# Ignore user-uploaded files
+uploads/*
+
+# Ignore all image formats anywhere in the project
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.tif
+*.tiff
+
+# Ignore specific dynamic files inside folders
+static/Gemini_*
+static/Screenshot_*
+static/WhatsApp_*
+uploads/*
